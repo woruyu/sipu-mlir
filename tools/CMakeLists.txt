@@ -7,6 +7,7 @@ set (LIBS
     MLIROptLib
     MLIRPass
     MLIRPoly
+    MLIRTAWA
 )
 
 add_llvm_executable(tutorial-opt tutorial-opt.cpp)
