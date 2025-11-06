@@ -55,4 +55,11 @@ def TAWA_ReduceNoiseOp : Op<TAWA_Dialect, "reduce_noise", [
   let assemblyFormat = "$input attr-dict `:` qualified(type($output))";
 }
 
+def TAWA_TwaitOp : Op<TAWA_Dialect, "twait", [Pure]> {
+  let summary = "A 'time wait' operation that allows for noise reduction in TAWA integers.";
+  let arguments = (ins);
+  let results = (outs);
+  let assemblyFormat = "attr-dict";
+}
+
 #endif  // LIB_DIALECT_TAWA_TAWAOPS_TD_

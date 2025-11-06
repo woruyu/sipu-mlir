@@ -14,6 +14,7 @@
 #include "mlir/include/mlir/Pass/PassRegistry.h"
 #include "mlir/include/mlir/Tools/mlir-opt/MlirOptMain.h"
 #include "mlir/include/mlir/Transforms/Passes.h"
+#include "lib/Transform/Aref/Passes.h"
 
 int main(int argc, char **argv) {
   mlir::DialectRegistry registry;
@@ -21,6 +22,8 @@ int main(int argc, char **argv) {
   registry.insert<mlir::tutorial::TAWA::TAWADialect>();
   mlir::registerAllDialects(registry);
   mlir::registerAllPasses();
+
+  mlir::tutorial::Aref::registerArefPasses();
 
   return mlir::asMainReturnCode(
       mlir::MlirOptMain(argc, argv, "Tutorial Pass Driver", registry));

@@ -8,6 +8,7 @@ set (LIBS
     MLIRPass
     MLIRPoly
     MLIRTAWA
+    ArefPasses
 )
 
 add_llvm_executable(tutorial-opt tutorial-opt.cpp)

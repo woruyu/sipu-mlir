@@ -1,6 +1,11 @@
-// You can just run: build/tools/simlir-opt/similr-opt %s
+// RUN: tutorial-opt %s > %t
+// RUN FileCheck %s < %t
 
-func.func @test(%a: i32, %b: i32) -> i32 {
-  %c = tawa.add %a, %b : i32
-  return %c : i32
+module {
+  func.func @test_op_syntax(%arg0: !poly.poly<10>, %arg1: !poly.poly<10>) -> !poly.poly<10> {
+    // CHECK: poly.add
+    %0 = poly.add %arg0, %arg1 : !poly.poly<10>
+
+    return %0 : !poly.poly<10>
+  }
 }
