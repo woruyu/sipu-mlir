@@ -1,11 +1,11 @@
-#include "lib/Dialect/TAWA/PolyOps.h"
+#include "lib/Dialect/SIPU/PolyOps.h"
 
 #include "mlir/Dialect/CommonFolders.h"
 #include "mlir/Dialect/Complex/IR/Complex.h"
 #include "mlir/IR/PatternMatch.h"
 
 // Required after PatternMatch.h
-#include "lib/Dialect/TAWA/PolyCanonicalize.cpp.inc"
+#include "lib/Dialect/SIPU/PolyCanonicalize.cpp.inc"
 
 namespace mlir {
 namespace tutorial {

@@ -1,15 +1,15 @@
-#include "lib/Dialect/TAWA/PolyDialect.h"
+#include "lib/Dialect/SIPU/PolyDialect.h"
 
-#include "lib/Dialect/TAWA/PolyOps.h"
-#include "lib/Dialect/TAWA/PolyTypes.h"
+#include "lib/Dialect/SIPU/PolyOps.h"
+#include "lib/Dialect/SIPU/PolyTypes.h"
 #include "mlir/include/mlir/IR/Builders.h"
 #include "llvm/include/llvm/ADT/TypeSwitch.h"
 
-#include "lib/Dialect/TAWA/PolyDialect.cpp.inc"
+#include "lib/Dialect/SIPU/PolyDialect.cpp.inc"
 #define GET_TYPEDEF_CLASSES
-#include "lib/Dialect/TAWA/PolyTypes.cpp.inc"
+#include "lib/Dialect/SIPU/PolyTypes.cpp.inc"
 #define GET_OP_CLASSES
-#include "lib/Dialect/TAWA/PolyOps.cpp.inc"
+#include "lib/Dialect/SIPU/PolyOps.cpp.inc"
 
 namespace mlir {
 namespace tutorial {
@@ -18,11 +18,11 @@ namespace poly {
 void PolyDialect::initialize() {
   addTypes<
 #define GET_TYPEDEF_LIST
-#include "lib/Dialect/TAWA/PolyTypes.cpp.inc"
+#include "lib/Dialect/SIPU/PolyTypes.cpp.inc"
       >();
   addOperations<
 #define GET_OP_LIST
-#include "lib/Dialect/TAWA/PolyOps.cpp.inc"
+#include "lib/Dialect/SIPU/PolyOps.cpp.inc"
       >();
 }
 

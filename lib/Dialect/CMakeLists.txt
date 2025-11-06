@@ -1,2 +1,2 @@
-# add_subdirectory(SIPU)
-add_subdirectory(TAWA)
+add_subdirectory(SIPU)
+# add_subdirectory(TAWA)

@@ -21,7 +21,7 @@ add_mlir_dialect_library(MLIRPoly
     PolyOps.cpp
 
     ADDITIONAL_HEADER_DIRS
-    ${PROJECT_SOURCE_DIR}/lib/Dialect/TAWA
+    ${PROJECT_SOURCE_DIR}/lib/Dialect/SIPU
 
     LINK_LIBS PUBLIC
     )

@@ -1,4 +1,4 @@
-#include "lib/Dialect/TAWA/PolyDialect.h"
+#include "lib/Dialect/SIPU/PolyDialect.h"
 #include "mlir/include/mlir/Conversion/ArithToLLVM/ArithToLLVM.h"
 #include "mlir/include/mlir/Conversion/ControlFlowToLLVM/ControlFlowToLLVM.h"
 #include "mlir/include/mlir/Conversion/FuncToLLVM/ConvertFuncToLLVMPass.h"
