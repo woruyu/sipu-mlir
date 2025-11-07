@@ -5,7 +5,7 @@ add_mlir_library(ArefPasses
     ADDITIONAL_HEADER_DIRS
 
     DEPENDS
-    MLIRPoly
+    MLIRSIPU
     MLIRTAWA
     MLIRArefPasses
 

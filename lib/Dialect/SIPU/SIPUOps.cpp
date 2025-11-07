@@ -1,15 +1,15 @@
-#include "lib/Dialect/SIPU/PolyOps.h"
+#include "lib/Dialect/SIPU/SIPUOps.h"
 
 #include "mlir/Dialect/CommonFolders.h"
 #include "mlir/Dialect/Complex/IR/Complex.h"
 #include "mlir/IR/PatternMatch.h"
 
 // Required after PatternMatch.h
-#include "lib/Dialect/SIPU/PolyCanonicalize.cpp.inc"
+#include "lib/Dialect/SIPU/SIPUCanonicalize.cpp.inc"
 
 namespace mlir {
 namespace tutorial {
-namespace poly {
+namespace SIPU {
 
 OpFoldResult ConstantOp::fold(ConstantOp::FoldAdaptor adaptor) {
   return adaptor.getCoefficients();
@@ -31,7 +31,7 @@ OpFoldResult MulOp::fold(MulOp::FoldAdaptor adaptor) {
 
   if (!lhs || !rhs) return nullptr;
 
-  auto degree = llvm::cast<PolynomialType>(getResult().getType()).getDegreeBound();
+  auto degree = llvm::cast<SIPUnomialType>(getResult().getType()).getDegreeBound();
   auto maxIndex = lhs.size() + rhs.size() - 1;
 
   SmallVector<APInt, 8> result;
@@ -46,7 +46,7 @@ OpFoldResult MulOp::fold(MulOp::FoldAdaptor adaptor) {
     int j = 0;
     for (auto rhsIt = rhs.value_begin<APInt>(); rhsIt != rhs.value_end<APInt>();
          ++rhsIt) {
-      // index is modulo degree because poly's semantics are defined modulo x^N
+      // index is modulo degree because SIPU's semantics are defined modulo x^N
       // = 1.
       result[(i + j) % degree] += *rhsIt * (*lhsIt);
       ++j;
@@ -91,6 +91,6 @@ void EvalOp::getCanonicalizationPatterns(::mlir::RewritePatternSet &results,
   results.add<LiftConjThroughEval>(context);
 }
 
-}  // namespace poly
+}  // namespace SIPU
 }  // namespace tutorial
 }  // namespace mlir

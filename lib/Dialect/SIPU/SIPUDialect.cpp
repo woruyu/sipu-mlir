@@ -1,32 +1,32 @@
-#include "lib/Dialect/SIPU/PolyDialect.h"
+#include "lib/Dialect/SIPU/SIPUDialect.h"
 
-#include "lib/Dialect/SIPU/PolyOps.h"
-#include "lib/Dialect/SIPU/PolyTypes.h"
+#include "lib/Dialect/SIPU/SIPUOps.h"
+#include "lib/Dialect/SIPU/SIPUTypes.h"
 #include "mlir/include/mlir/IR/Builders.h"
 #include "llvm/include/llvm/ADT/TypeSwitch.h"
 
-#include "lib/Dialect/SIPU/PolyDialect.cpp.inc"
+#include "lib/Dialect/SIPU/SIPUDialect.cpp.inc"
 #define GET_TYPEDEF_CLASSES
-#include "lib/Dialect/SIPU/PolyTypes.cpp.inc"
+#include "lib/Dialect/SIPU/SIPUTypes.cpp.inc"
 #define GET_OP_CLASSES
-#include "lib/Dialect/SIPU/PolyOps.cpp.inc"
+#include "lib/Dialect/SIPU/SIPUOps.cpp.inc"
 
 namespace mlir {
 namespace tutorial {
-namespace poly {
+namespace SIPU {
 
-void PolyDialect::initialize() {
+void SIPUDialect::initialize() {
   addTypes<
 #define GET_TYPEDEF_LIST
-#include "lib/Dialect/SIPU/PolyTypes.cpp.inc"
+#include "lib/Dialect/SIPU/SIPUTypes.cpp.inc"
       >();
   addOperations<
 #define GET_OP_LIST
-#include "lib/Dialect/SIPU/PolyOps.cpp.inc"
+#include "lib/Dialect/SIPU/SIPUOps.cpp.inc"
       >();
 }
 
-Operation *PolyDialect::materializeConstant(OpBuilder &builder, Attribute value,
+Operation *SIPUDialect::materializeConstant(OpBuilder &builder, Attribute value,
                                             Type type, Location loc) {
   auto coeffs = dyn_cast<DenseIntElementsAttr>(value);
   if (!coeffs)
@@ -34,6 +34,6 @@ Operation *PolyDialect::materializeConstant(OpBuilder &builder, Attribute value,
   return builder.create<ConstantOp>(loc, type, coeffs);
 }
 
-} // namespace poly
+} // namespace SIPU
 } // namespace tutorial
 } // namespace mlir

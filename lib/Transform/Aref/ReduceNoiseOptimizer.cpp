@@ -1,6 +1,6 @@
 #include "lib/Transform/Aref/ReduceNoiseOptimizer.h"
-#include "lib/Dialect/SIPU/PolyOps.h"
-#include "lib/Dialect/SIPU/PolyTypes.h"
+#include "lib/Dialect/SIPU/SIPUOps.h"
+#include "lib/Dialect/SIPU/SIPUTypes.h"
 #include "lib/Dialect/TAWA/TAWAOps.h"
 #include "lib/Dialect/TAWA/TAWATypes.h"
 #include "mlir/include/mlir/Analysis/DataFlow/DeadCodeAnalysis.h"
@@ -25,7 +25,7 @@ struct ReduceNoiseOptimizer
     OpBuilder builder(&getContext());
 
     module->walk([&](Operation *op) {
-      if (llvm::isa<poly::AddOp>(*op)) {
+      if (llvm::isa<SIPU::AddOp>(*op)) {
         builder.setInsertionPointAfter(op);
         auto twaitOp  = builder.create<TAWA::TwaitOp>(op->getLoc());
         return WalkResult::advance();

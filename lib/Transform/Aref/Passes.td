@@ -8,7 +8,7 @@ def ReduceNoiseOptimizer : Pass<"asynce-reference-insert-optimizer"> {
   let description = [{
     Solves producer and consumer ops.
   }];
-  let dependentDialects = ["mlir::tutorial::poly::PolyDialect","mlir::tutorial::TAWA::TAWADialect"];
+  let dependentDialects = ["mlir::tutorial::SIPU::SIPUDialect","mlir::tutorial::TAWA::TAWADialect"];
 }
 
 #endif  // LIB_TRANSFORM_Aref_PASSES_TD_

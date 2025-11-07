@@ -1,4 +1,4 @@
-#include "lib/Dialect/SIPU/PolyDialect.h"
+#include "lib/Dialect/SIPU/SIPUDialect.h"
 #include "lib/Dialect/TAWA/TAWADialect.h"
 #include "mlir/include/mlir/Conversion/ArithToLLVM/ArithToLLVM.h"
 #include "mlir/include/mlir/Conversion/ControlFlowToLLVM/ControlFlowToLLVM.h"
@@ -18,7 +18,7 @@
 
 int main(int argc, char **argv) {
   mlir::DialectRegistry registry;
-  registry.insert<mlir::tutorial::poly::PolyDialect>();
+  registry.insert<mlir::tutorial::SIPU::SIPUDialect>();
   registry.insert<mlir::tutorial::TAWA::TAWADialect>();
   mlir::registerAllDialects(registry);
   mlir::registerAllPasses();

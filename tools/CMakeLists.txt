@@ -6,7 +6,7 @@ set (LIBS
     ${conversion_libs}
     MLIROptLib
     MLIRPass
-    MLIRPoly
+    MLIRSIPU
     MLIRTAWA
     ArefPasses
 )

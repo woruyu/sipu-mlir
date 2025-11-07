@@ -1,9 +1,9 @@
-#ifndef LIB_DIALECT_POLY_POLYTRAITS_H_
-#define LIB_DIALECT_POLY_POLYTRAITS_H_
+#ifndef LIB_DIALECT_SIPU_SIPUTRAITS_H_
+#define LIB_DIALECT_SIPU_SIPUTRAITS_H_
 
 #include "mlir/include/mlir/IR/OpDefinition.h"
 
-namespace mlir::tutorial::poly {
+namespace mlir::tutorial::SIPU {
 
 template <typename ConcreteType>
 class Has32BitArguments : public OpTrait::TraitBase<ConcreteType, Has32BitArguments> {
@@ -25,4 +25,4 @@ class Has32BitArguments : public OpTrait::TraitBase<ConcreteType, Has32BitArgume
 
 }
 
-#endif  // LIB_DIALECT_POLY_POLYTRAITS_H_
+#endif  // LIB_DIALECT_SIPU_SIPUTRAITS_H_
